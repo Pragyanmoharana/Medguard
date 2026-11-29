@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedGuard | Sign Up</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <section class="loginSection">
+
+        <div class="container">
+
+            <div class="form-container sign-up">
+                <form id="signupForm">
+
+                    <h1>Create Account</h1>
+
+                    <span>Register to start managing your medicines</span>
+
+                    <input type="text"
+                           id="username"
+                           placeholder="Username"
+                           required>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Email"
+                           required>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Password (minimum 8 characters)"
+                           minlength="8"
+                           required>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           placeholder="Confirm Password"
+                           minlength="8"
+                           required>
+
+                    <button type="submit">Sign Up</button>
+
+                    <p id="signupMessage"></p>
+
+                    <p>
+                        Already have an account?
+                        <a href="login.html">Login</a>
+                    </p>
+
+                    <a href="med.html">Back to Home</a>
+
+                </form>
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="signup.js"></script>
+
+</body>
+</html>

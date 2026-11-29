@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedGuard | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div class="logo">
+            <h2>MedGuard</h2>
+        </div>
+
+        <nav>
+            <a href="med.html">Home</a>
+            <button id="logoutBtn">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <h1>Medicine Dashboard</h1>
+            <p>Monitor and manage your medicine inventory.</p>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-container">
+
+            <div class="stat-card total">
+                <h3>Total Medicines</h3>
+                <p id="totalMedicines">0</p>
+            </div>
+
+            <div class="stat-card expired">
+                <h3>Expired</h3>
+                <p id="expiredMedicines">0</p>
+            </div>
+
+            <div class="stat-card expiring">
+                <h3>Expiring Soon</h3>
+                <p id="expiringMedicines">0</p>
+            </div>
+
+            <div class="stat-card safe">
+                <h3>Safe Medicines</h3>
+                <p id="safeMedicines">0</p>
+            </div>
+
+        </section>
+
+        <!-- Medicine Table -->
+        <section class="medicine-section">
+
+            <div class="section-heading">
+                <h2>Medicine Inventory</h2>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine Name</th>
+                            <th>Manufacturer</th>
+                            <th>Batch Number</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="medicineTableBody">
+                        <tr>
+                            <td colspan="6">
+                                Loading medicines...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

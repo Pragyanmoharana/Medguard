@@ -1,0 +1,157 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedGuard | Medicine Safety & Inventory Monitoring</title>
+
+    <link rel="stylesheet" href="med.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <h1 class="logoname">MEDGUARD</h1>
+<div class="flex">
+    <ul class="flex" id="navul">
+        <li><a href="med.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+
+        <li id="loginNav"><a href="login.html">Login</a></li>
+        <li id="signupNav"><a href="signup.html">Sign Up</a></li>
+        <li id="logoutNav" style="display: none;">
+            <a href="#" onclick="logoutUser()">Logout</a>
+        </li>
+    </ul>
+</div>
+    </nav>
+
+    <!-- Home Section -->
+    <div class="home">
+
+        <div class="home-content">
+            <h1>SMARTER MEDICINE MANAGEMENT</h1>
+
+            <h2>Welcome to MEDGUARD</h2>
+
+            <p>
+                Simplifying medicine inventory monitoring through
+                Excel-based expiry tracking and barcode-based
+                inventory verification.
+            </p>
+
+            <button class="standardBtn getBtn"
+                    onclick="window.location.href='services.html'">
+                Explore Our Services
+            </button>
+        </div>
+
+        <div class="img-content">
+            <div class="firstCir">
+                <div class="secondCir"></div>
+
+                <img src="barcode2.jpg"
+                     alt="Barcode-based medicine verification"
+                     class="circle-img left-img">
+
+                <img src="Exe icon.jpg"
+                     alt="Excel medicine inventory scanner"
+                     class="circle-img right-img">
+
+                <model-viewer
+                    id="robo"
+                    src="./futuristic_flying_animated_robot_-_low_poly (1).glb"
+                    autoplay
+                    camera-controls
+                    disable-zoom
+                    shadow-intensity="1">
+                </model-viewer>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Steps Section -->
+    <section class="steps">
+
+        <h1>2 Simple Ways to Monitor Medicines</h1>
+
+        <div class="step-container">
+
+            <!-- Step 1 -->
+            <div class="step">
+                <img src="Exe icon.jpg"
+                     alt="Excel inventory scanner"
+                     style="width:50px; height:50px; border-radius:50%;">
+
+                <h3>Excel-Based Expiry Monitoring</h3>
+
+                <p>
+                    Upload your medicine inventory Excel sheet
+                    to identify expired, expiring soon, and
+                    valid medicines through automated
+                    expiry-date analysis.
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <img src="barcode2.jpg"
+                     alt="Barcode verification"
+                     style="width:50px; height:50px; border-radius:50%;">
+
+                <h3>Barcode-Based Verification</h3>
+
+                <p>
+                    Upload a barcode image and match its
+                    decoded identifier with your Excel
+                    inventory to retrieve available
+                    medicine and batch details.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="app.js"></script>
+
+    <script type="module"
+            src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+    </script>
+    
+</body><script>
+function updateNavbar() {
+    const isLoggedIn = localStorage.getItem("accessToken") !== null;
+
+    document.getElementById("loginNav").style.display =
+        isLoggedIn ? "none" : "";
+
+    document.getElementById("signupNav").style.display =
+        isLoggedIn ? "none" : "";
+
+    document.getElementById("logoutNav").style.display =
+        isLoggedIn ? "" : "none";
+}
+
+function logoutUser() {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+
+    window.location.href = "med.html";
+}
+
+updateNavbar();
+</script>
+</html>
+```

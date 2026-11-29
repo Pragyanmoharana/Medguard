@@ -1,0 +1,141 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | MedGuard</title>
+
+    <link rel="stylesheet" href="med.css">
+    <link rel="stylesheet" href="about.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <h1 class="logoname">MEDGUARD</h1>
+
+        <div class="flex">
+    <ul class="flex" id="navul">
+        <li><a href="med.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+
+        <li id="loginNav"><a href="login.html">Login</a></li>
+        <li id="signupNav"><a href="signup.html">Sign Up</a></li>
+        <li id="logoutNav" style="display: none;">
+            <a href="#" onclick="logoutUser()">Logout</a>
+        </li>
+    </ul>
+</div>
+    </nav>
+
+    <!-- About Section -->
+    <main class="about-container">
+
+        <div class="about-image">
+            <img src="about.jpg" alt="Healthcare and medicine technology">
+        </div>
+
+        <div class="about-content">
+
+            <h1>About MedGuard</h1>
+            <p class="about-intro">
+                Enhancing Medicine Safety Through Smart Technology
+            </p>
+
+            <section>
+                <h2>Who We Are</h2>
+                <p>
+                    MedGuard is a technology-driven platform designed to
+                    improve medicine inventory management and safety.
+                    It helps users monitor medicine expiry dates,
+                    organize inventory records, and verify medicine
+                    information by matching barcode identifiers with
+                    uploaded inventory data.
+                </p>
+            </section>
+
+            <section>
+                <h2>Our Mission & Vision</h2>
+
+                <p>
+                    <strong>Mission:</strong>
+                    To simplify medicine inventory monitoring and help
+                    reduce the risks associated with expired medicines
+                    through accessible digital tools.
+                </p>
+
+                <p>
+                    <strong>Vision:</strong>
+                    To make medicine inventory management smarter,
+                    more efficient, and more reliable through
+                    technology-driven solutions.
+                </p>
+            </section>
+
+            <section>
+                <h2>How It Works</h2>
+
+                <ul>
+                    <li>
+                        <strong>Excel-Based Expiry Monitoring:</strong>
+                        Upload medicine inventory spreadsheets to
+                        identify expired, expiring soon, and valid
+                        medicines through automated date analysis.
+                    </li>
+
+                    <li>
+                        <strong>Barcode-Based Inventory Verification:</strong>
+                        Upload a barcode image to decode its identifier
+                        and match it with medicine records from an
+                        uploaded Excel inventory.
+                    </li>
+
+                    <li>
+                        <strong>Medicine Information Retrieval:</strong>
+                        View matching medicine details such as name,
+                        manufacturer, batch number, composition,
+                        storage conditions, and expiry date when
+                        available in the inventory.
+                    </li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+function updateNavbar() {
+    const isLoggedIn = localStorage.getItem("accessToken") !== null;
+
+    document.getElementById("loginNav").style.display =
+        isLoggedIn ? "none" : "";
+
+    document.getElementById("signupNav").style.display =
+        isLoggedIn ? "none" : "";
+
+    document.getElementById("logoutNav").style.display =
+        isLoggedIn ? "" : "none";
+}
+
+function logoutUser() {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+
+    window.location.href = "med.html";
+}
+
+updateNavbar();
+</script>
+
+</body>
+</html>
+```

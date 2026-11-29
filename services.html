@@ -1,0 +1,132 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | MedGuard</title>
+
+    <link rel="stylesheet" href="med.css">
+    <link rel="stylesheet" href="service.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <h1 class="logoname">MEDGUARD</h1>
+
+        <div class="flex">
+    <ul class="flex" id="navul">
+        <li><a href="med.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+
+        <li id="loginNav"><a href="login.html">Login</a></li>
+        <li id="signupNav"><a href="signup.html">Sign Up</a></li>
+        <li id="logoutNav" style="display: none;">
+            <a href="#" onclick="logoutUser()">Logout</a>
+        </li>
+    </ul>
+</div>
+    </nav>
+
+    <!-- Services Section -->
+    <main class="services-container">
+
+        <div class="services-heading">
+            <h1>Our Services</h1>
+            <p>Technology-driven solutions for safer medicine inventory management.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- Service 1: Excel Scanner -->
+            <div class="service-card">
+
+                <img src="Exe icon.jpg"
+                     alt="Medicine Expiry and Inventory Scanner">
+
+                <h2>Medicine Expiry & Inventory Scanner</h2>
+
+                <p><strong>Smart Excel-Based Inventory Monitoring</strong></p>
+
+                <p>
+                    Upload your Excel or CSV medicine inventory to identify
+                    expired medicines, upcoming expiry dates, inactive stock
+                    and potential data quality issues.
+                </p>
+
+               <button onclick="openProtectedService('https://excel-sheet-scanner.vercel.app/')">
+    Open Medicine Scanner
+</button>
+            </div>
+
+            <!-- Service 2: Barcode Verification -->
+            <div class="service-card">
+
+                <img src="barcode2.jpg"
+                     alt="Medicine Barcode Verification">
+
+                <h2>Medicine Barcode Verification</h2>
+
+                <p><strong>Inventory-Based Barcode Matching</strong></p>
+
+                <p>
+                    Upload an image of a medicine barcode to extract its
+                    identifier and compare it with available medicine
+                    inventory records to check for a matching product or batch.
+                </p>
+
+                <button onclick="openProtectedService('https://medicine-barcode-verification.vercel.app/')">
+    Verify Barcode
+</button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+  function openProtectedService(url) {
+    if (localStorage.getItem("accessToken")) {
+        window.open(url, "_blank");
+    } else {
+        alert("Please login first to access this service.");
+        window.location.href = "login.html";
+    }
+}
+
+function updateNavbar() {
+    const isLoggedIn = localStorage.getItem("accessToken") !== null;
+
+    document.getElementById("loginNav").style.display =
+        isLoggedIn ? "none" : "";
+
+    document.getElementById("signupNav").style.display =
+        isLoggedIn ? "none" : "";
+
+    document.getElementById("logoutNav").style.display =
+        isLoggedIn ? "" : "none";
+}
+
+function logoutUser() {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+
+    window.location.href = "med.html";
+}
+
+updateNavbar();
+</script>
+</body>
+</html>
+```
